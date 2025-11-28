@@ -1,5 +1,9 @@
 package com.example.fragmentapp
-
+/* JobListFragment -> 채용 공고 리스트 관리 및 DB구현
+RecyclerView를 통해서 채용공고 목록을 표시
+공고 추가, 수정, 삭제 기능을 제공한다.
+수정은 짧게 터치, 삭제는 길게 터치식으로 구현하였다.
+ */
 import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -13,22 +17,12 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-
-/**
- * 취업 공고 리스트를 관리하는 프래그먼트
- * 기능: CRUD (추가, 조회, 수정, 삭제) 전체 구현
- */
 class JobListFragment : Fragment() {
-
-    // UI 요소
     private lateinit var recyclerView: RecyclerView
     private lateinit var fabAdd: FloatingActionButton
-
-    // 데이터 및 어댑터
     private lateinit var jobAdapter: JobAdapter
     private val jobItems = ArrayList<JobData>()
     private var currentStatus: String = "전체"
-
     companion object {
         private const val ARG_STATUS = "arg_status"
 
@@ -71,13 +65,15 @@ class JobListFragment : Fragment() {
         fabAdd = view.findViewById(R.id.fab_add)
     }
 
+    // 수정, 삭제 함구 코드 
     private fun setupRecyclerView() {
-        // 어댑터에 클릭(수정)과 롱클릭(삭제) 동작 전달
         jobAdapter = JobAdapter(
             items = jobItems,
+            // 짧게 선택해 수정 버튼을 눌렀을때
             onItemClick = { position ->
                 showEditDialog(position)
             },
+            // 길게 선택해 삭제 버튼을 눌렀을때
             onItemLongClick = { position ->
                 showDeleteDialog(position)
             }
@@ -87,7 +83,7 @@ class JobListFragment : Fragment() {
         recyclerView.adapter = jobAdapter
     }
 
-    // [CRUD: Create] 추가
+    // 채용 공고를 추가하는 함수 코드
     private fun showAddJobDialog() {
         val context = requireContext()
         val layout = LinearLayout(context).apply {
@@ -118,7 +114,7 @@ class JobListFragment : Fragment() {
             .show()
     }
 
-    // [CRUD: Update] 수정 (중복 제거됨!)
+    // 채용공고 수정하는 함수코드 
     private fun showEditDialog(position: Int) {
         val context = requireContext()
         val item = jobItems[position]
@@ -148,7 +144,7 @@ class JobListFragment : Fragment() {
             .show()
     }
 
-    // [CRUD: Delete] 삭제
+    // 채용공고 삭제하는 함수코드 
     private fun showDeleteDialog(position: Int) {
         AlertDialog.Builder(requireContext())
             .setTitle("삭제 확인")
@@ -184,9 +180,6 @@ class JobListFragment : Fragment() {
     }
 }
 
-/**
- * 리사이클러뷰 어댑터
- */
 class JobAdapter(
     private val items: List<JobData>,
     private val onItemClick: (Int) -> Unit,

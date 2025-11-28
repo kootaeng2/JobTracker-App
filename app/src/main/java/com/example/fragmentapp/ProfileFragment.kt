@@ -1,4 +1,8 @@
 package com.example.fragmentapp
+/*ProFileFragment.kt -> 내 스펙 관리
+사용자 정보를 표기하는 fragment
+실제 나의 정보를 바탕으로 대충 입력한 내용.
+ */
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -6,24 +10,22 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
-
 class ProfileFragment : Fragment() {
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // 기존 fragment_profile.xml 재사용
         return inflater.inflate(R.layout.fragment_profile, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // 텍스트뷰를 찾아 스펙 정보 표시
+
         val textView = view.findViewById<TextView>(R.id.text_view)
 
-        // 4학년 전공자 컨셉에 맞게 내용 수정
+        // 나의 스펙 정리
         val mySpecs = """
             [내 스펙 관리]
             
@@ -38,9 +40,9 @@ class ProfileFragment : Fragment() {
             - Web (React, Supabase)
             
             🏆 프로젝트
-            - 감정분석 AI 챗봇
-            - 3D 스토리 시뮬레이터
-            - 스마트 약 보관함
+            - 감정분석 AI 챗봇(완성)
+            - 3D 스토리 시뮬레이터(완성)
+            - 스마트 약 보관함(미완성)
         """.trimIndent()
 
         textView.text = mySpecs

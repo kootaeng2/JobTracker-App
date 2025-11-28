@@ -1,11 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    TabLayout과 ViewPager2를 포함한 뉴스 Fragment 레이아웃
-
-    학습 포인트:
-    - TabLayout: 탭 UI를 제공
-    - ViewPager2: 페이지 스와이프를 제공
--->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

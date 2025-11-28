@@ -1,16 +1,14 @@
 package com.example.fragmentapp
-
+/* HomeFragment.kt -> 홈 화면
+앱실행시 가장 먼저 보이는 화면으로 사용자에게 화면멘트를 보여주고,
+드로워 위치를 알려주는 기초 화면이다.
+*/
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
-
-/**
- * 홈 Fragment
- * 간단한 정보를 표시하는 기본 Fragment
- */
 class HomeFragment : Fragment() {
 
     override fun onCreateView(
